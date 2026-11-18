@@ -94,7 +94,7 @@ listen.{$DOMAIN} {
 }
 
 radio.{$DOMAIN} {
-	reverse_proxy community-fm-server:8080
+	reverse_proxy gluetun:8080
 }
 
 search.{$DOMAIN} {
