@@ -126,7 +126,6 @@ async function createEmail(interaction: ChatInputCommandInteraction) {
 							},
 							domainId: "b",
 							encryptionAtRest: { "@type": "Disabled" },
-							locale: "en_US",
 							name: prefix,
 							permissions: { "@type": "Inherit" },
 							roles: { "@type": "User" },
