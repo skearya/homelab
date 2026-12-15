@@ -402,7 +402,7 @@ oidc:
   # Alternatively, set `client_secret_path` to read the secret from the file.
   # It resolves environment variables, making integration to systemd's
   # `LoadCredential` straightforward:
-  client_secret_path: "${CREDENTIALS_DIRECTORY}/oidc_client_secret"
+  # client_secret_path: "${CREDENTIALS_DIRECTORY}/oidc_client_secret"
 
   # Use the expiry from the token received from OpenID when the user logged
   # in. This will typically lead to frequent need to reauthenticate and should
