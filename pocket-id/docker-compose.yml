@@ -1,11 +1,9 @@
 services:
   pocket-id:
-    image: ghcr.io/pocket-id/pocket-id:v2
+    image: ghcr.io/pocket-id/pocket-id:v3
     container_name: pocket-id
     restart: unless-stopped
     environment:
-      - PUID=1000
-      - PGID=1000
       - APP_URL=https://id.${DOMAIN?}
       - ENCRYPTION_KEY=${ENCRYPTION_KEY?}
       - TRUST_PROXY=true
@@ -16,6 +14,7 @@ services:
       - ALLOW_USER_SIGNUPS=withToken
     volumes:
       - ../data/pocket-id:/app/data
+      - ../data/pocket-id-cache:/app/cache
     healthcheck:
       test: ["CMD", "/app/pocket-id", "healthcheck"]
       interval: 1m30s
