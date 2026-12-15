@@ -1,14 +1,14 @@
 services:
   tinyauth:
-    image: ghcr.io/steveiliop56/tinyauth:v5
+    image: ghcr.io/tinyauthapp/tinyauth:v5
     container_name: tinyauth
     restart: unless-stopped
     environment:
       - TINYAUTH_APPURL=https://auth.${DOMAIN?}
       - TINYAUTH_UI_TITLE=${TINYAUTH_NAME?}
       - TINYAUTH_UI_BACKGROUNDIMAGE=/resources/background.jpg
-      - TINYAUTH_OAUTH_PROVIDERS_POCKETID_CLIENTID=${POCKETID_CLIENTID?}
-      - TINYAUTH_OAUTH_PROVIDERS_POCKETID_CLIENTSECRET=${POCKETID_CLIENTSECRET?}
+      - TINYAUTH_OAUTH_PROVIDERS_POCKETID_CLIENTID=${TINYAUTH_CLIENT_ID?}
+      - TINYAUTH_OAUTH_PROVIDERS_POCKETID_CLIENTSECRET=${TINYAUTH_CLIENT_SECRET?}
       - TINYAUTH_OAUTH_PROVIDERS_POCKETID_AUTHURL=https://id.${DOMAIN?}/authorize
       - TINYAUTH_OAUTH_PROVIDERS_POCKETID_TOKENURL=https://id.${DOMAIN?}/api/oidc/token
       - TINYAUTH_OAUTH_PROVIDERS_POCKETID_USERINFOURL=https://id.${DOMAIN?}/api/oidc/userinfo

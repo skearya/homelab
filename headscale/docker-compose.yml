@@ -3,14 +3,17 @@ services:
     image: docker.io/headscale/headscale:latest
     container_name: headscale
     restart: unless-stopped
-    environment:
-      - HEADSCALE_SERVER_URL=https://headscale.${DOMAIN?}
-    volumes:
-      - ./config:/etc/headscale:ro
-      - ../data/headscale:/var/lib/headscale
     read_only: true
     tmpfs:
       - /var/run/headscale
     command: serve
+    environment:
+      - HEADSCALE_SERVER_URL=https://headscale.${DOMAIN?}
+      - HEADSCALE_OIDC_ISSUER=https://id.${DOMAIN?}
+      - HEADSCALE_OIDC_CLIENT_ID=${HEADSCALE_CLIENT_ID?}
+      - HEADSCALE_OIDC_CLIENT_SECRET=${HEADSCALE_CLIENT_SECRET?}
+    volumes:
+      - ./config:/etc/headscale:ro
+      - ../data/headscale:/var/lib/headscale
     healthcheck:
       test: ["CMD", "headscale", "health"]
