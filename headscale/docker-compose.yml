@@ -1,0 +1,16 @@
+services:
+  headscale:
+    image: docker.io/headscale/headscale:latest
+    container_name: headscale
+    restart: unless-stopped
+    environment:
+      - HEADSCALE_SERVER_URL=https://headscale.${DOMAIN?}
+    volumes:
+      - ./config:/etc/headscale:ro
+      - ../data/headscale:/var/lib/headscale
+    read_only: true
+    tmpfs:
+      - /var/run/headscale
+    command: serve
+    healthcheck:
+      test: ["CMD", "headscale", "health"]

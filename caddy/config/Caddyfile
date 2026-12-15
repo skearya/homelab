@@ -113,16 +113,20 @@ email.{$DOMAIN} {
 	reverse_proxy stalwart:8080
 }
 
-coder.{$DOMAIN} {
-	reverse_proxy coder:7080
+http://headscale.{$DOMAIN} {
+    # Tailscale captive portal detection
+    handle /generate_204 {
+        respond 204
+    }
+
+    handle * {
+        redir https://{host}{uri}
+    }
 }
 
-u.{$DOMAIN} {
-	reverse_proxy shlink:8080
-}
-
-shorten.{$DOMAIN} {
-	import tinyauth_forwarder
-
-	reverse_proxy shlink-web:8080
+headscale.{$DOMAIN} {
+    reverse_proxy headscale:8080 {
+        header_up True-Client-IP {remote_host}
+        header_up X-Real-IP {remote_host}
+    }
 }

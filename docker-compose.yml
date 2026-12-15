@@ -9,10 +9,10 @@ include:
   - ./frp/docker-compose.yml
   - ./glance/docker-compose.yml
   - ./gluetun/docker-compose.yml
+  - ./headscale/docker-compose.yml
   - ./immich/docker-compose.yml
   - ./memos/docker-compose.yml
   - ./pocket-id/docker-compose.yml
-  - ./shlink/docker-compose.yml
   - ./slskd/docker-compose.yml
   - ./stalwart/docker-compose.yml
   - ./tinyauth/docker-compose.yml
