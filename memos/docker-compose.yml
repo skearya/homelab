@@ -1,6 +1,6 @@
 services:
   memos:
-    image: neosmemo/memos:stable
+    image: ghcr.io/usememos/memos:0.31
     container_name: memos
     restart: unless-stopped
     environment:
