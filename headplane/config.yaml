@@ -139,7 +139,8 @@ headscale:
 
   # Optional, public URL if its different from the `headscale.url`
   # This affects certain parts of the web UI which shows Headscale's URL
-  # public_url: "https://headscale.example.com"
+  # Overwritten in environment variable!
+  public_url: "https://headscale.example.com"
 
   # Path to the Headscale configuration file
   # This is optional, but HIGHLY recommended for the best experience
