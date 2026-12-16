@@ -125,6 +125,12 @@ http://headscale.{$DOMAIN} {
 }
 
 headscale.{$DOMAIN} {
+    rewrite / /admin
+
+    handle /admin* {
+        reverse_proxy headplane:3000
+    }
+
     reverse_proxy headscale:8080 {
         header_up True-Client-IP {remote_host}
         header_up X-Real-IP {remote_host}

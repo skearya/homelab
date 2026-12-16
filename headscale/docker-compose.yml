@@ -3,6 +3,9 @@ services:
     image: docker.io/headscale/headscale:latest
     container_name: headscale
     restart: unless-stopped
+    labels:
+      # This label is absolutely necessary to help Headplane find Headscale.
+      me.tale.headplane.target: headscale
     read_only: true
     tmpfs:
       - /var/run/headscale

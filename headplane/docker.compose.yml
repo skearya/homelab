@@ -1,0 +1,26 @@
+services:
+  headplane:
+    image: ghcr.io/tale/headplane:latest
+    container_name: headplane
+    restart: unless-stopped
+    environment:
+      - HEADPLANE_LOAD_ENV_OVERRIDES=true
+      - HEADPLANE_SERVER__COOKIE_SECRET=${COOKIE_SECRET?}
+      - HEADPLANE_HEADSCALE__URL=http://headscale:5000
+    volumes:
+      - ./config.yaml:/etc/headplane/config.yaml
+      - ../data/headplane:/var/lib/headplane
+
+      # A shared path to the Headscale config file. It is important that the
+      # path you mount this on matches `headscale.config_path` in your
+      # Headplane config.yaml file.
+      - ../headscale/config/config.yaml:/etc/headscale/config.yaml
+
+      # If you are using dns.extra_records_path in Headscale (recommended),
+      # also mount that file here so Headplane can read and write it. If the
+      # in-container path differs from Headscale's dns.extra_records_path,
+      # set `headscale.dns_records_path` in your Headplane config.yaml file.
+      # - /path/to/headscale/dns_records.json:/etc/headscale/dns_records.json
+
+      # Read-only access to the Docker socket (or a proxy)
+      - /var/run/docker.sock:/var/run/docker.sock:ro
