@@ -4,8 +4,13 @@ services:
     container_name: headplane
     restart: unless-stopped
     environment:
+      - HEADPLANE_SERVER__BASE_URL=https://headscale.${DOMAIN?}
       - HEADPLANE_SERVER__COOKIE_SECRET=${COOKIE_SECRET?}
       - HEADPLANE_HEADSCALE__URL=http://headscale:8080
+      - HEADPLANE_HEADSCALE__API_KEY=${HEADSCALE_API_KEY?}
+      - HEADPLANE_OIDC__ISSUER=https://id.${DOMAIN?}
+      - HEADPLANE_OIDC__CLIENT_ID=${AUTH_CLIENT_ID}
+      - HEADPLANE_OIDC__CLIENT_SECRET=${AUTH_CLIENT_SECRET}
     volumes:
       - ./config.yaml:/etc/headplane/config.yaml
       - ../data/headplane:/var/lib/headplane
