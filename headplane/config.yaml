@@ -10,6 +10,7 @@ server:
   # The base URL for Headplane. Please keep in mind that this will be required
   # for Headscale to properly function going forward AND it should not include
   # the dashboard prefix (server.base_path) portion.
+  # Overwritten in environment variable!
   base_url: "http://localhost:3000"
 
   # The secret used to encode and decode web sessions (must be 32 characters)
@@ -170,7 +171,7 @@ integration:
   # from your Tailnet. It auto-generates ephemeral pre-auth keys using the
   # OIDC headscale_api_key, so no manual key configuration is needed.
   agent:
-    enabled: false
+    enabled: true
 
     # The name of the Headscale user to create pre-auth keys under.
     # A user with this name must exist in Headscale.
