@@ -338,7 +338,7 @@ oidc:
   # restrictions when every permitted SSO user should receive the same
   # Headplane permissions. Valid values: admin, network_admin, it_admin,
   # auditor, viewer, member. The owner role is only granted to the first user.
-  # default_role: "member"
+  default_role: "network_admin"
 
   # Optional OIDC claim to read a Headplane role from when creating or syncing a user.
   # This can be a string claim, or an array claim containing one of the valid
