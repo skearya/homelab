@@ -297,9 +297,9 @@ log:
 policy:
   # The mode can be "file" or "database" that defines
   # where the policies are stored and read from.
-  mode: file
+  mode: database
   # If the mode is set to "file", the path to a HuJSON file containing policies.
-  path: ""
+  # path: ""
 
 ## DNS
 #
@@ -330,6 +330,7 @@ dns:
   # `base_domain` must be a FQDN, without the trailing dot.
   # The FQDN of the hosts will be
   # `hostname.base_domain` (e.g., _myhost.example.com_).
+  # Overwritten in environment variable!
   base_domain: example.com
 
   # Whether to use the local DNS settings of a node or override the local DNS
