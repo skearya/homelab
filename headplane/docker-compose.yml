@@ -4,9 +4,8 @@ services:
     container_name: headplane
     restart: unless-stopped
     environment:
-      - HEADPLANE_LOAD_ENV_OVERRIDES=true
       - HEADPLANE_SERVER__COOKIE_SECRET=${COOKIE_SECRET?}
-      - HEADPLANE_HEADSCALE__URL=http://headscale:5000
+      - HEADPLANE_HEADSCALE__URL=http://headscale:8080
     volumes:
       - ./config.yaml:/etc/headplane/config.yaml
       - ../data/headplane:/var/lib/headplane
