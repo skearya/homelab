@@ -11,13 +11,13 @@ server:
   # for Headscale to properly function going forward AND it should not include
   # the dashboard prefix (server.base_path) portion.
   # Overwritten in environment variable!
-  base_url: "http://localhost:3000"
+  # base_url: "http://localhost:3000"
 
   # The secret used to encode and decode web sessions (must be 32 characters)
   # You may also provide `cookie_secret_path` instead to read a value from disk.
   # See https://headplane.net/configuration/#sensitive-values
   # Overwritten in environment variable!
-  cookie_secret: "<change_me_to_something_secure!>"
+  # cookie_secret: "<change_me_to_something_secure!>"
 
   # Whether cookies should be marked as Secure
   # * Should be false if running without HTTPs
@@ -124,8 +124,7 @@ headscale:
   # (THIS IS NOT the gRPC endpoint, but the HTTP endpoint)
   #
   # IMPORTANT: If you are using TLS this MUST be set to `https://`
-  # Overwritten in environment variable!
-  url: "http://headscale:5000"
+  url: "http://headscale:8080"
 
   # If you use the TLS configuration in Headscale, and you are not using
   # Let's Encrypt for your certificate, pass in the path to the certificate.
@@ -140,7 +139,7 @@ headscale:
   # Optional, public URL if its different from the `headscale.url`
   # This affects certain parts of the web UI which shows Headscale's URL
   # Overwritten in environment variable!
-  public_url: "https://headscale.example.com"
+  # public_url: "https://headscale.example.com"
 
   # Path to the Headscale configuration file
   # This is optional, but HIGHLY recommended for the best experience
@@ -153,7 +152,7 @@ headscale:
   # Headplane agent.
   # Generate one with: headscale apikeys create
   # Overwritten in environment variable!
-  api_key: "<your-api-key>"
+  # api_key: "<your-api-key>"
 
   # If you are using `dns.extra_records_path` in your Headscale
   # configuration, Headplane will read that path automatically. Set
@@ -253,7 +252,7 @@ oidc:
 
   # The OIDC issuer URL
   # Overwritten in environment variable!
-  issuer: "https://accounts.google.com"
+  # issuer: "https://accounts.google.com"
 
   # DEPRECATED: Use headscale.api_key instead.
   # If set, this will be used as a fallback for headscale.api_key.
@@ -301,13 +300,13 @@ oidc:
   # For the best experience please ensure this is *identical* to the client_id
   # you are using for Headscale.
   # Overwritten in environment variable!
-  client_id: "your-client-id"
+  # client_id: "your-client-id"
 
   # The client secret for the OIDC client
   # You may also provide `client_secret_path` instead to read a value from disk.
   # See https://headplane.net/configuration/#sensitive-values
   # Overwritten in environment variable!
-  client_secret: "<your-client-secret>"
+  # client_secret: "<your-client-secret>"
 
   # Whether to use PKCE when authenticating users. This is recommended as it
   # adds an extra layer of security to the authentication process. Enabling
